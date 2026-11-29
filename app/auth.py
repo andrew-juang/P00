@@ -31,7 +31,7 @@ def auth_user(username, password):
         users.append(a_tuple[0])
 
     if username in users:
-        c.execute("SELECT passwords FROM users WHERE usernames = '" + username + "'")
+        c.execute("SELECT passwords FROM users WHERE usernames = ?", (username,))
         if c.fetchall()[0][0] == password:
             return True
         else:

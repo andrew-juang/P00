@@ -49,7 +49,10 @@ def edit_blog(username, title, oldentryname, newentryname, text):
     '''Edit existing blog'''
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
-    c.execute("UPDATE blogs SET entryname = \"" + newentryname + "\", content = \"" + text + "\" WHERE usernames = \"" + username + "\" AND blognames = \"" + title + "\" AND entryname = \"" + oldentryname + "\";")
+    c.execute(
+        "UPDATE blogs SET entryname = ?, content = ? WHERE usernames = ? AND blognames = ? AND entryname = ?;",
+        (newentryname, text, username, title, oldentryname),
+    )
     db.commit()
 
     return True
@@ -60,7 +63,7 @@ def delete_blog(blogtitle):
 
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
-    c.execute("DELETE FROM blogs WHERE blognames = '" + str(blogtitle) + "'")
+    c.execute("DELETE FROM blogs WHERE blognames = ?", (str(blogtitle),))
     db.commit()
 
     return True
@@ -117,7 +120,7 @@ def fetch_entry_names(blogtitle):
 
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
-    c.execute("SELECT entryname FROM blogs WHERE blognames = '" + blogtitle + "'")
+    c.execute("SELECT entryname FROM blogs WHERE blognames = ?", (blogtitle,))
     names = []
     for a_tuple in c.fetchall():
         names.append(a_tuple[0])
@@ -131,7 +134,7 @@ def fetch_entry_contents(blogtitle):
 
     db = sqlite3.connect(DB_FILE)
     c = db.cursor()
-    c.execute("SELECT content FROM blogs WHERE blognames = '" + blogtitle + "'")
+    c.execute("SELECT content FROM blogs WHERE blognames = ?", (blogtitle,))
     contents = []
     for a_tuple in c.fetchall():
         contents.append(a_tuple[0])
